@@ -5,9 +5,20 @@ verbatim from the repos that ship them. This repo is a **read-only mirror for
 design work** — nothing builds from it. The source repos remain authoritative;
 if you change an icon, change it there and re-sync here.
 
+**[DESIGN.md](DESIGN.md) is the design language** for build/network variants:
+black tile = real Polkadot, white tile = a test network, three-letter label for
+the build channel. `variants/` holds the generated, platform-ready output for
+every channel; regenerate with `python3 tools/generate_variants.py`.
+
+Note that all three clients currently ship the **production** icon on their
+public DEV build — see the wiring table at the end of DESIGN.md.
+
 ## Layout
 
 ```
+DESIGN.md          the variant design language
+tools/             generator — CHANNELS table is the whole system
+variants/          generated per-channel output (png, android, ios, desktop)
 clients/
   android/prod/    launcher icon for release/nightly builds  (app/src/main/res)
   android/dev/     launcher icon for debug/.dev builds       (app/src/debug/res)

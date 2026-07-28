@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -27,10 +28,13 @@ REPO = Path(__file__).resolve().parent.parent
 MARK_SVG = REPO / "clients/ios/AppIcon.icon/Assets/antologo.svg"
 OUT = REPO / "variants"
 
-# Unbounded is the Polkadot brand display face; the iOS client already ships it.
-FONT = Path.home() / (
-    "Projects/PCF/polkadot-ios-community/Packages/PolkadotUI/"
-    "Sources/Typography/Fonts/Unbounded-Bold.ttf"
+# Unbounded Bold is the Polkadot brand display face. It is not vendored here — the
+# iOS client already ships it, so point at that checkout, or override with
+# BRAND_FONT=/path/to/Unbounded-Bold.ttf.
+FONT = Path(
+    os.environ.get("BRAND_FONT")
+    or Path.home() / "Projects/PCF/polkadot-ios-community/Packages/PolkadotUI"
+    "/Sources/Typography/Fonts/Unbounded-Bold.ttf"
 )
 
 BLACK, WHITE = "#000000", "#FFFFFF"

@@ -98,3 +98,23 @@ they are reported as found.
 
 There is no automation. To refresh, re-copy from the source paths in the tables
 above and update the commit column.
+
+## License and attribution
+
+Licensed under **GPL-3.0** — see [LICENSE](LICENSE).
+
+The artwork in `clients/` and `products/` was not created here. It is copied
+verbatim from the repos listed in the provenance tables above, all of which are
+public and ship a GPL-3.0 licence, and it originates with **Parity
+Technologies**. This repo redistributes it under the same terms it arrived
+under. `tools/`, `DESIGN.md` and the generated `variants/` are the work of the
+Polkadot Community Foundation.
+
+**Trademarks are not covered.** GPL-3.0 grants copyright permissions, not
+trademark rights. The Polkadot name and mark are trademarks of their owner;
+nothing here grants permission to use them as a brand identifier. These assets
+exist so builds within the Polkadot app family can identify themselves
+consistently — not as a general-purpose trademark licence.
+
+Unbounded (the label typeface) is not vendored here. The generator reads it from
+the iOS client's font directory, or from `BRAND_FONT` if set.

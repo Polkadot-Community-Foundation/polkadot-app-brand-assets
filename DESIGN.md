@@ -29,9 +29,11 @@ black-on-white, both at 21:1.
 | --- | --- | --- | --- | --- | --- |
 | `production` | black | white | — | Polkadot mainnet | Parity release builds |
 | `nightly` | black | white | `NGT` | Polkadot mainnet | Parity nightly builds |
-| `devnet` | white | black | `DEV` | Products Devnet (Paseo-based) | PCF public DEV builds |
-| `paseo` | white | black | `PAS` | Paseo testnet | reserved — nothing ships this yet |
+| `devnet` | white | black | `DEV` | Products Devnet (runs on Paseo) | PCF public DEV builds |
 | `debug` | white | black | `DBG` | whatever the developer points it at | local debug builds |
+
+Devnet runs on Paseo — they are one network, not two, so there is one channel for
+them and no separate `PAS` variant.
 
 ## Geometry
 
@@ -60,13 +62,13 @@ that. It answers *which build am I running*, not *which network is it currently
 on*. Where the network is switchable at runtime, the app has to say so in the UI —
 the icon will not.
 
-**Two test networks at launcher size.** `devnet`, `paseo` and `debug` share a
-white tile and differ only by label, which stops being readable somewhere below
-128px. At 48px they are the same icon. That is a deliberate trade for staying
-monochrome: the distinction that matters at a glance — real network or not — is
-carried by the tile and survives at any size. If per-network distinction at
-launcher size is ever needed, give them separate tile colours; the generator is a
-table and that is a one-line change.
+**Channels sharing a tile, at launcher size.** `devnet` and `debug` share a white
+tile (and `production`/`nightly` a black one), differing only by label — which
+stops being readable somewhere below 128px. At 48px each pair is one icon. That
+is a deliberate trade for staying monochrome: the distinction that matters at a
+glance — real network or not — is carried by the tile and survives at any size.
+If channel-level distinction at launcher size is ever needed, give them separate
+tile colours; the generator is a table and that is a one-line change.
 
 ## Regenerating
 

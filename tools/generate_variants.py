@@ -114,10 +114,9 @@ CHANNELS = [
             "Parity release builds", ios_suffix="", android_variant="release"),
     Channel("nightly", BLACK, "NGT", "Polkadot mainnet",
             "Parity nightly builds", ios_suffix="Nightly", android_variant="nightly"),
-    Channel("devnet", WHITE, "DEV", "Products Devnet (Paseo-based)",
+    # Devnet runs on Paseo — they are the same network, not two. One channel.
+    Channel("devnet", WHITE, "DEV", "Products Devnet (runs on Paseo)",
             "PCF public DEV builds", ios_suffix="Dev", android_variant="dev"),
-    Channel("paseo", WHITE, "PAS", "Paseo testnet",
-            "reserved — no build ships this yet", ios_suffix="Paseo", android_variant=None),
     Channel("debug", WHITE, "DBG", "whatever the developer points it at",
             "local debug builds", ios_suffix="Debug", android_variant="debug"),
 ]

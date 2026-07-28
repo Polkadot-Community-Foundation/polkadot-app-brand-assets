@@ -41,7 +41,12 @@ BLACK, WHITE = "#000000", "#FFFFFF"
 # existing one rather than a redraw.
 MARK_H = 402 / 512
 CORNER_R = 0.225
-LABEL_H = 0.115  # cap height of the channel label, sits in the mark's centre hole
+# Label metrics are fractions of the MARK height, not the tile edge. The mark is
+# scaled differently per output (78.5% on a full tile, 55% on an Android adaptive
+# foreground); tying the label to the tile instead made it oversized and pushed it
+# outside the artwork on the smaller renders.
+LABEL_H_OF_MARK = 0.115 / MARK_H
+LABEL_BAND_OF_MARK = LABEL_H_OF_MARK * 1.3
 SS = 4  # supersampling factor
 
 
@@ -182,18 +187,28 @@ def label_box(placed: Image.Image, s: int) -> tuple[int, int, int, int]:
     """Find the mark's hollow centre: the widest horizontal run of fully empty
     columns in a band across the middle. Measured rather than hard-coded, so the
     label follows the artwork if the mark is ever redrawn. For the current mark
-    this lands ~7% right of the tile centre, which is where the existing dev icon
-    puts its wordmark — the offset is the logo's real optical gap, not a nudge."""
-    h = int(s * LABEL_H * 1.3)
-    y0, y1 = (s - h) // 2, (s + h) // 2
-    band = placed.crop((0, y0, s, y1))
-    cols = band.resize((s, 1), Image.BOX).load()  # a column is free if it averages empty
+    this lands ~7% right of the mark's centre, which is where the existing dev
+    icon puts its wordmark — the offset is the logo's real optical gap.
+
+    The search is confined to the mark's own bounding box. Scanning the full tile
+    width instead finds the empty margin *beside* the mark whenever the mark does
+    not fill the canvas — which is exactly what happens on Android adaptive
+    foregrounds (mark at 55%), and put the label outside the logo entirely."""
+    bx0, by0, bx1, by1 = placed.getbbox()
+    mark_h = by1 - by0
+    h = max(2, int(mark_h * LABEL_BAND_OF_MARK))
+    cy = (by0 + by1) // 2
+    y0, y1 = cy - h // 2, cy + h // 2
+
+    w = bx1 - bx0
+    band = placed.crop((bx0, y0, bx1, y1))
+    cols = band.resize((w, 1), Image.BOX).load()  # a column is free if it averages empty
     best = cur = end = 0
-    for x in range(s):
+    for x in range(w):
         cur = cur + 1 if cols[x, 0] < 4 else 0
         if cur > best:
             best, end = cur, x
-    return end - best + 1, end, y0, y1
+    return bx0 + end - best + 1, bx0 + end, y0, y1
 
 
 def draw_label(img: Image.Image, ch: Channel, s: int, placed: Image.Image) -> Image.Image:
@@ -204,7 +219,8 @@ def draw_label(img: Image.Image, ch: Channel, s: int, placed: Image.Image) -> Im
     x0, x1, y0, y1 = label_box(placed, s)
     box_w, box_h = (x1 - x0) * 0.88, (y1 - y0) * 0.92
 
-    size_pt = int(s * LABEL_H)
+    _, my0, _, my1 = placed.getbbox()
+    size_pt = max(5, int((my1 - my0) * LABEL_H_OF_MARK))
     while size_pt > 4:
         font = ImageFont.truetype(str(FONT), size_pt)
         b = ImageDraw.Draw(img).textbbox((0, 0), ch.label, font=font)
@@ -324,7 +340,7 @@ def _label_svg(ch: Channel) -> str:
         '<svg width="1024" height="1024" viewBox="0 0 1024 1024" '
         'xmlns="http://www.w3.org/2000/svg">\n'
         f'<text x="512" y="512" fill="{ch.mark}" font-family="Unbounded, sans-serif" '
-        f'font-weight="700" font-size="{int(1024 * LABEL_H * 1.4)}" '
+        f'font-weight="700" font-size="{int(1024 * MARK_H * LABEL_H_OF_MARK * 1.4)}" '
         'text-anchor="middle" dominant-baseline="central">'
         f'{ch.label}</text>\n</svg>\n'
     )

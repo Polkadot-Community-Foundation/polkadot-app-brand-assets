@@ -44,10 +44,10 @@ GEIST = Path(os.environ.get("GEIST_FONT") or Path.home() / "Library/Fonts/Geist-
 BLACK, WHITE = "#000000", "#FFFFFF"
 
 # polkadot.com/brand. Its navy (#102133) is left out because it reads as the black
-# production tile, and its grey (#E0E1DE) is only a gradient stop because it reads
+# production tile, and its gray (#E0E1DE) is only a gradient stop because it reads
 # as the white devnet one.
-PINK, ORANGE, YELLOW, GREY, BLUE = "#F2517A", "#FF7600", "#FFF044", "#E0E1DE", "#3D82F1"
-BRAND_GRADIENT = (PINK, ORANGE, YELLOW, GREY, BLUE)
+PINK, ORANGE, YELLOW, GRAY, BLUE = "#F2517A", "#FF7600", "#FFF044", "#E0E1DE", "#3D82F1"
+BRAND_GRADIENT = (PINK, ORANGE, YELLOW, GRAY, BLUE)
 
 # Geometry, all as a fraction of the tile edge. MARK_H matches the shipped
 # production icon exactly (402/512 measured off desktop favicon.png), so the
@@ -108,7 +108,7 @@ def delta_e(a: str, b: str) -> float:
 class Channel:
     key: str
     tile: str  # background fill; the middle stop when `gradient` is set
-    label: str | None  # text in the logo's centre hole; None = production
+    label: str | None  # text in the logo's center hole; None = production
     network: str
     used_by: str
     ios_suffix: str | None = None
@@ -140,8 +140,8 @@ class Channel:
 #   1. A BLACK or WHITE tile is a public build. Black = real Polkadot, white = a
 #      test net.
 #   2. A COLOURED tile is an internal build. Every internal build has its own
-#      polkadot.com/brand colour, so no two of them look alike at launcher size.
-#   3. The LABEL, set in the mark's hollow centre, says which build it is: a
+#      polkadot.com/brand color, so no two of them look alike at launcher size.
+#   3. The LABEL, set in the mark's hollow center, says which build it is: a
 #      three-letter channel on a public build, one letter on an internal one.
 #      Production has no label, so the plain black icon means exactly one thing:
 #      a release build on mainnet.
@@ -449,7 +449,7 @@ def _gradient_svg(stops: tuple[str, ...]) -> str:
 
 
 def _letter_svg(ch: Channel) -> str:
-    """The internal-build letter as an outline, centred on the mark's hollow middle.
+    """The internal-build letter as an outline, centered on the mark's hollow middle.
     The clients ship this artwork, so it must not depend on an installed font."""
     from fontTools.pens.boundsPen import BoundsPen
     from fontTools.pens.svgPathPen import SVGPathPen
@@ -462,7 +462,7 @@ def _letter_svg(ch: Channel) -> str:
     bounds = BoundsPen(glyphs)
     glyph.draw(bounds)
     x0, y0, x1, y1 = bounds.bounds
-    # 580 is the hollow middle of antologo.svg (820 wide) centred on the 1024 canvas.
+    # 580 is the hollow middle of antologo.svg (820 wide) centered on the 1024 canvas.
     scale, cx, cy = 279.2 / font["head"].unitsPerEm, 580, 512
     pen = SVGPathPen(glyphs, ntos=lambda v: f"{v:.2f}".rstrip("0").rstrip("."))
     glyph.draw(TransformPen(pen, (scale, 0, 0, -scale, cx - scale * (x0 + x1) / 2, cy + scale * (y0 + y1) / 2)))

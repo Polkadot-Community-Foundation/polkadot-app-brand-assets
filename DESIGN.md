@@ -14,12 +14,12 @@ serves those two.
 | Black | Real Polkadot. Your funds, your identity, your reputation. |
 | White | A test network. Nothing here is real. |
 
-**2. A coloured tile is an internal build.** Each internal build has its own
-colour from [polkadot.com/brand](https://polkadot.com/brand/), so no two of them
+**2. A colored tile is an internal build.** Each internal build has its own
+color from [polkadot.com/brand](https://polkadot.com/brand/), so no two of them
 look alike at launcher size. A user who installs only public builds never sees
 one.
 
-**3. The label says which build it is.** It is set in the mark's hollow centre:
+**3. The label says which build it is.** It is set in the mark's hollow center:
 three letters on a public build, one large letter on an internal one, because one
 letter can still be read at 48px. Production has no label — so a plain black icon
 means exactly one thing: a release build on mainnet.
@@ -29,7 +29,7 @@ in every variant. It is only ever black or white, as the brand page asks. White 
 the default, and black replaces it where white fails 4.5:1 against the tile.
 Nightly sets white explicitly: white on brand blue is 3.7:1, above the 3:1 floor
 for graphics and large text, and it keeps nightly apart from the black-marked
-builds without relying on colour.
+builds without relying on color.
 
 ## The channels
 
@@ -46,7 +46,7 @@ The launcher name puts the build first, because a launcher cuts a long name off 
 the end: "Polkadot (Nightly)" shows as "Polkadot (N…".
 
 Brand pink `#F2517A` is free for the next internal build. Brand navy is not used
-because it reads as the black tile, and brand grey because it reads as the white one.
+because it reads as the black tile, and brand gray because it reads as the white one.
 
 Devnet runs on Paseo — they are one network, not two, so there is one channel for
 them and no separate `PAS` variant.
@@ -79,8 +79,8 @@ that. It answers *which build am I running*, not *which network is it currently
 on*. Where the network is switchable at runtime, the app has to say so in the UI —
 the icon will not.
 
-**Colour, where the system removes it.** iOS tinted and clear icons are drawn in
-one colour. The letter is what tells the internal builds apart there.
+**Color, where the system removes it.** iOS tinted and clear icons are drawn in
+one color. The letter is what tells the internal builds apart there.
 
 ## Regenerating
 

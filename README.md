@@ -6,7 +6,7 @@ design work** — nothing builds from it. The source repos remain authoritative;
 if you change an icon, change it there and re-sync here.
 
 **[DESIGN.md](DESIGN.md) is the design language** for build/network variants:
-black tile = real Polkadot, white tile = a test network, coloured tile = an
+black tile = real Polkadot, white tile = a test network, colored tile = an
 internal build, and a label in the mark for which build it is. `variants/` holds the
 generated, platform-ready output for every channel; regenerate with
 `python3 tools/generate_variants.py`.

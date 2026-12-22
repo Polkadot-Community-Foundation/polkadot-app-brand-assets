@@ -1,7 +1,17 @@
 {
-  "fill": {
-    "solid": "srgb:1.00000,1.00000,1.00000,1.00000"
-  },
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "srgb:1.00000,0.46275,0.00000,1.00000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "srgb:1.00000,0.46275,0.00000,1.00000"
+      }
+    }
+  ],
   "groups": [
     {
       "blur-material": null,
@@ -28,7 +38,7 @@
             {
               "appearance": "tinted",
               "value": {
-                "solid": "srgb:0.00000,0.00000,0.00000,1.00000"
+                "solid": "srgb:1.00000,1.00000,1.00000,1.00000"
               }
             }
           ]
@@ -37,8 +47,27 @@
           "blend-mode": "normal",
           "glass": false,
           "hidden": false,
-          "image-name": "labelDBG.svg",
-          "name": "labelDBG"
+          "image-name": "labelD.svg",
+          "name": "labelD",
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "srgb:0.00000,0.00000,0.00000,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.00000,0.00000,0.00000,1.00000"
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "srgb:1.00000,1.00000,1.00000,1.00000"
+              }
+            }
+          ]
         }
       ],
       "lighting": "individual",
